@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kontextlora.life/sitemap.xml
+Sitemap: https://kontextlora.life/sitemap.html
+
+# Allow search engines to crawl all content
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Disallow crawling of admin areas if any exist in the future
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+
+# Allow access to ads.txt for advertising verification
+Allow: /ads.txt
+
+# Cache instructions for better performance
+Crawl-delay: 1

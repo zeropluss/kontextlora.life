@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>Kontext LoRA Training | 专业AI图像训练平台 | kontextlora.life</title>
+    <meta name="description" content="Kontext LoRA是领先的AI图像训练平台，提供单图快速训练、Flux.1模型优化、肖像生成等专业服务。立即体验最先进的AI图像生成技术！">
+    <meta name="keywords" content="Kontext LoRA, AI图像训练, Flux.1训练, LoRA模型, 人工智能, 图像生成, 机器学习, 深度学习, AI艺术, 人像生成">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Kontext LoRA Training | 专业AI图像训练平台">
+    <meta property="og:description" content="专业的AI图像训练平台，提供高效的Kontext LoRA训练服务，支持Flux.1模型，快速生成高质量AI图像">
+    <meta property="og:image" content="https://kontextlora.life/assets/og-image.jpg">
+    <meta property="og:url" content="https://kontextlora.life">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kontext LoRA Training | 专业AI图像训练平台">
+    <meta name="twitter:description" content="专业的AI图像训练平台，提供高效的Kontext LoRA训练服务">
+    <meta name="twitter:image" content="https://kontextlora.life/assets/twitter-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://kontextlora.life/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Kontext LoRA Training",
+        "url": "https://kontextlora.life",
+        "description": "专业的AI图像训练平台，提供高效的Kontext LoRA训练服务",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://kontextlora.life/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    
+    <!-- Tracking Code -->
+    <script defer data-domain="kontextlora.life" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- CSS Styles -->
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --secondary: #64748b;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --accent: #00d4ff;
+            --border: #334155;
+            --hover: #0891b2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--surface);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            margin-top: 80px;
+        }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--surface), var(--background));
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .game-container {
+            margin: 3rem 0;
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .game-container h2 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .game-iframe {
+            width: 100%;
+            max-width: 850px;
+            height: 450px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .section h3 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            color: var(--accent);
+        }
+
+        .section p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.2);
+        }
+
+        .feature-card h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--background);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 1rem 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--surface);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .step-item {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .testimonial-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        footer {
+            background: var(--surface);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .game-iframe {
+                height: 300px;
+            }
+            
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#features">功能</a></li>
+                <li><a href="#training">训练</a></li>
+                <li><a href="#pricing">价格</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Kontext LoRA 训练平台</h1>
+                <p>革命性的AI图像训练技术，单张图片即可生成高质量LoRA模型。基于Flux.1架构，提供业界最快的训练速度和最佳的图像质量。</p>
+                <a href="#game" class="cta-button">立即体验</a>
+                <a href="#features" class="cta-button">了解更多</a>
+                
+                <!-- Game Section -->
+                <div id="game" class="game-container">
+                    <h2>🎮 Flux Kontext 互动体验</h2>
+                    <p>体验最先进的Flux Kontext AI图像生成技术，感受LoRA训练的强大能力！</p>
+                    <iframe 
+                        class="game-iframe"
+                        src="https://ekenayy-owen777-kontext-style-loras.hf.space"
+                        frameborder="0"
+                        title="Flux Kontext AI Image Generator">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: What is Kontext LoRA -->
+        <section id="about-kontext" class="section">
+            <div class="container">
+                <h2>什么是Kontext LoRA？</h2>
+                <p>Kontext LoRA（Low-Rank Adaptation）是一种革命性的AI模型训练技术，专门为Flux.1架构设计。与传统的DreamBooth方法需要数十张图片和数小时训练时间不同，Kontext LoRA利用Flux.1的上下文学习能力，仅需一张参考图像就能创建高质量的角色模型。</p>
+                
+                <h3>核心技术原理</h3>
+                <p>Kontext LoRA基于低秩分解技术，通过冻结预训练模型权重并在Transformer架构的每一层注入可训练的秩分解矩阵，大大减少了下游任务的可训练参数数量。相比GPT-3 175B使用Adam优化器进行微调，LoRA可以减少10,000倍的可训练参数和3倍的GPU内存需求。</p>
+
+                <h3>Flux.1架构优势</h3>
+                <p>Flux.1是一个12B参数的整流流变换器，设计用于基于自然语言指令编辑图像，无需针对保持风格、角色或物体一致性进行微调。Kontext LoRA构建在FLUX.1 Kontext [dev]之上，利用先进的扩散变换器与上下文学习能力相结合。这种革命性方法使模型能够从单个示例中理解角色特征，并在不同的上下文、光照条件和姿势中生成一致的变化。</p>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">20x</span>
+                        <span class="stat-label">训练速度提升</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1</span>
+                        <span class="stat-label">张图片训练</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50%</span>
+                        <span class="stat-label">内存占用减少</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5-15</span>
+                        <span class="stat-label">分钟完成训练</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Key Advantages -->
+        <section id="advantages" class="section">
+            <div class="container">
+                <h2>Kontext LoRA核心优势</h2>
+                <p>Kontext LoRA在多个维度上实现了突破性改进，为AI图像生成领域带来了革命性的变化。以下是我们技术的主要优势：</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>🚀 超快训练速度</h4>
+                        <p>传统DreamBooth方法需要2-6小时完成训练，而Kontext LoRA仅需5-15分钟，速度提升20倍。这得益于Flux.1的高效架构和我们优化的训练算法。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📸 单图训练技术</h4>
+                        <p>突破性的单图训练能力，无需收集大量训练素材。一张高质量的参考图像即可生成出色的角色模型，大幅降低了使用门槛。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💾 内存优化</h4>
+                        <p>相比传统方法节省50%的VRAM使用量，支持在8GB显存的消费级显卡上运行。采用量化模型和智能优化技术，让更多用户能够使用。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📦 文件体积小</h4>
+                        <p>生成的模型文件仅100-500MB，相比传统方法的2-5GB大幅缩减。便于存储、分享和部署，提高了使用效率。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎯 初学者友好</h4>
+                        <p>简化的操作流程和直观的用户界面，无需深厚的机器学习背景即可上手。提供详细的教程和技术支持，让每个人都能轻松使用。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>✨ 高质量输出</h4>
+                        <p>在大幅提升训练效率的同时，保持了优异的图像质量。生成的角色在不同场景、光照和姿势下都能保持高度一致性。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Technical Requirements -->
+        <section id="requirements" class="section">
+            <div class="container">
+                <h2>硬件配置要求</h2>
+                <p>Kontext LoRA专为消费级硬件优化设计，通过先进的内存管理和智能优化技术，大幅降低了硬件门槛。以下是详细的配置要求：</p>
+
+                <h3>GPU显卡要求</h3>
+                <p>推荐使用NVIDIA GPU且显存不少于8GB（RTX 3060或更高型号）。我们的系统经过优化，可以在RTX 3060、RTX 3070、RTX 4060、RTX 4070等主流显卡上稳定运行。对于专业用户，RTX 4080、RTX 4090或A100等高端显卡能提供更快的训练速度。</p>
+
+                <h3>系统内存配置</h3>
+                <p>建议配备16GB系统内存（推荐32GB以获得最佳性能）。较大的内存有助于处理高分辨率图像和复杂的训练任务，同时减少系统交换文件的使用，提升整体性能。</p>
+
+                <h3>存储空间需求</h3>
+                <p>建议预留50GB可用存储空间。这包括模型文件、训练数据、缓存文件和输出结果。推荐使用SSD固态硬盘以获得更快的读写速度，特别是在处理大量图像数据时。</p>
+
+                <h3>软件环境支持</h3>
+                <p>支持Windows 10/11、Ubuntu 18.04+以及macOS 10.15+等主流操作系统。需要安装CUDA 11.8或更高版本、Python 3.8-3.11、以及相应的深度学习框架。我们提供一键安装脚本，简化环境配置过程。</p>
+
+                <div class="process-steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h4>GPU检测</h4>
+                        <p>自动检测并优化GPU配置，确保最佳性能表现</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h4>内存优化</h4>
+                        <p>智能管理显存和系统内存，最大化硬件利用率</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h4>环境配置</h4>
+                        <p>一键安装所需依赖，自动配置运行环境</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h4>性能调优</h4>
+                        <p>根据硬件特性自动调优参数，获得最佳训练效果</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Training Process -->
+        <section id="training" class="section">
+            <div class="container">
+                <h2>训练流程详解</h2>
+                <p>Kontext LoRA的训练过程经过精心设计和优化，旨在提供最简洁高效的用户体验。无论您是AI新手还是专业开发者，都能快速掌握并使用我们的训练系统。</p>
+
+                <h3>ComfyUI可视化界面</h3>
+                <p>我们采用ComfyUI的可视化节点界面，提供直观的拖拽式操作体验。用户可以通过连接不同的功能节点来构建自定义的训练工作流。这种方式不仅适合初学者快速上手，也为专家用户提供了高度的灵活性和可定制性。</p>
+
+                <h3>数据集准备要求</h3>
+                <p>训练过程需要准备三个文件夹的数据集：第一个文件夹包含原始的正常图像，作为基础训练素材；第二个文件夹包含最终风格化的目标图像，定义训练的目标效果；第三个文件夹包含不同风格的测试图像，用于在每10-15个训练周期中验证模型效果。</p>
+
+                <h3>实时训练监控</h3>
+                <p>点击"Queue Prompt"按钮后，系统将开始实时训练过程。用户可以通过可视化界面实时监控训练进度、损失函数变化、以及中间生成结果。整个过程通常在5-15分钟内完成，极大提升了迭代效率。</p>
+
+                <h3>质量控制与优化</h3>
+                <p>训练过程中，系统会自动进行质量评估和参数调优。通过先进的损失函数设计和正则化技术，确保生成的模型既能保持角色特征的一致性，又具有良好的泛化能力。</p>
+
+                <div class="process-steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h4>上传参考图像</h4>
+                        <p>选择一张高质量的角色参考图像作为训练基础</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h4>配置训练参数</h4>
+                        <p>根据需求调整训练参数，系统提供智能推荐设置</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h4>启动训练进程</h4>
+                        <p>一键启动训练，实时监控训练进度和效果</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h4>下载模型文件</h4>
+                        <p>训练完成后立即下载LoRA模型文件并开始使用</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Applications and Use Cases -->
+        <section id="applications" class="section">
+            <div class="container">
+                <h2>应用场景与案例</h2>
+                <p>Kontext LoRA技术在多个行业和应用领域展现出强大的实用价值。从游戏开发到动画制作，从内容创作到商业设计，我们的技术正在改变AI图像生成的应用方式。</p>
+
+                <h3>游戏开发应用</h3>
+                <p>在游戏行业中，Kontext LoRA能够快速生成一致性的角色形象，大幅缩短美术资产制作周期。开发团队可以基于概念设计图快速生成多种角色变体，包括不同的服装、表情、姿态和场景背景。这不仅提高了开发效率，还降低了美术制作成本。</p>
+
+                <h3>动画与影视制作</h3>
+                <p>动画工作室可以利用Kontext LoRA技术维持角色在不同场景中的视觉一致性。无论是2D动画还是3D渲染的前期设计，我们的技术都能确保角色特征在各种光照条件、角度和情境下保持稳定。这对于长篇动画项目尤其重要。</p>
+
+                <h3>内容创作与营销</h3>
+                <p>内容创作者和营销团队可以使用Kontext LoRA快速生成品牌吉祥物或代言人的多样化形象。从社交媒体海报到广告素材，从产品包装到宣传视频，都能保持视觉元素的一致性和专业性。</p>
+
+                <h3>个性化头像生成</h3>
+                <p>用户可以上传自己的照片，生成个性化的AI头像。这些头像可以应用于社交媒体档案、游戏角色、虚拟会议背景等场景。生成的头像保持原始特征的同时，可以应用各种艺术风格和效果。</p>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Kontext LoRA帮助我们将角色设计周期从数周缩短到数小时。生成的角色质量令人惊艳，完全满足了游戏项目的需求。"</p>
+                        <div class="testimonial-author">- 张伟，独立游戏开发者</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"作为动画制作人，我对Kontext LoRA的角色一致性印象深刻。它让我们能够快速迭代设计想法，大大提升了创作效率。"</p>
+                        <div class="testimonial-author">- 李美华，动画导演</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"使用Kontext LoRA为我们的品牌创建了一系列一致的视觉素材。客户对最终效果非常满意，项目获得了很大成功。"</p>
+                        <div class="testimonial-author">- 王强，创意总监</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Comparison with Traditional Methods -->
+        <section id="comparison" class="section">
+            <div class="container">
+                <h2>与传统方法对比</h2>
+                <p>为了更好地理解Kontext LoRA的优势，我们将其与传统的DreamBooth和其他微调方法进行详细对比。数据显示，我们的技术在多个关键指标上都实现了显著改进。</p>
+
+                <h3>训练效率对比</h3>
+                <p>传统的DreamBooth方法通常需要20-100张高质量训练图像，训练时间长达2-6小时，对硬件要求极高。而Kontext LoRA只需1张参考图像，训练时间缩短至5-15分钟，在消费级GPU上即可完成训练。这种效率提升使得AI图像生成技术真正走向普及。</p>
+
+                <h3>资源消耗分析</h3>
+                <p>在显存使用方面，传统方法往往需要16GB以上的专业级显卡，而Kontext LoRA通过优化的内存管理将要求降低至8GB。同时，生成的模型文件大小也从传统的2-5GB缩减至100-500MB，大幅降低了存储和传输成本。</p>
+
+                <h3>质量稳定性比较</h3>
+                <p>在输出质量方面，Kontext LoRA利用Flux.1的先进架构实现了更好的角色一致性和泛化能力。生成的图像在不同场景、光照和角度下都能保持高度的特征一致性，同时避免了过拟合等传统方法常见的问题。</p>
+
+                <h3>易用性与可访问性</h3>
+                <p>传统方法通常需要深厚的机器学习知识和复杂的环境配置，而Kontext LoRA提供了直观的可视化界面和一键式操作流程。这使得更多的创作者和开发者能够轻松使用AI图像生成技术，降低了技术门槛。</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>📊 训练数据需求</h4>
+                        <p><strong>传统方法：</strong>20-100张图像<br><strong>Kontext LoRA：</strong>1张图像</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⏱️ 训练时间</h4>
+                        <p><strong>传统方法：</strong>2-6小时<br><strong>Kontext LoRA：</strong>5-15分钟</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💾 显存需求</h4>
+                        <p><strong>传统方法：</strong>16GB+<br><strong>Kontext LoRA：</strong>8GB</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📦 模型大小</h4>
+                        <p><strong>传统方法：</strong>2-5GB<br><strong>Kontext LoRA：</strong>100-500MB</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Technical Architecture -->
+        <section id="architecture" class="section">
+            <div class="container">
+                <h2>技术架构深度解析</h2>
+                <p>Kontext LoRA的技术架构建立在最新的深度学习理论基础之上，结合了低秩适应、扩散模型和上下文学习等前沿技术。我们的系统设计兼顾了性能、效率和可扩展性。</p>
+
+                <h3>FLUX.1核心架构</h3>
+                <p>FLUX.1是一个12B参数的整流流变换器（Rectified Flow Transformer），专门设计用于基于自然语言指令进行图像编辑。与现有的文本到图像模型不同，FLUX.1 Kontext允许用户同时使用文本和图像作为提示，无缝提取和修改视觉概念以产生新的、连贯的渲染效果。</p>
+
+                <h3>低秩分解技术</h3>
+                <p>LoRA（Low-Rank Adaptation）技术通过将大型权重矩阵分解为两个较小的低秩矩阵来实现高效的模型适应。具体而言，对于权重矩阵W ∈ R^(d×k)，LoRA将其分解为W = W_0 + BA，其中B ∈ R^(d×r)，A ∈ R^(r×k)，且r << min(d,k)。这种方法大大减少了需要训练的参数数量。</p>
+
+                <h3>上下文学习机制</h3>
+                <p>Kontext LoRA利用Transformer架构的上下文学习能力，能够从单个示例中快速学习和泛化。通过注意力机制，模型能够理解参考图像中的关键特征，并在生成新图像时保持这些特征的一致性。这种机制使得单图训练成为可能。</p>
+
+                <h3>指导蒸馏优化</h3>
+                <p>我们采用了指导蒸馏（Guidance Distillation）技术来提高FLUX.1 Kontext [dev]的效率。通过这种方法，模型可以在保持高质量输出的同时，显著减少推理时间和计算资源需求，使其更适合在消费级硬件上运行。</p>
+
+                <div class="process-steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h4>特征提取</h4>
+                        <p>从参考图像中提取关键视觉特征和语义信息</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h4>低秩适应</h4>
+                        <p>通过LoRA技术高效调整模型参数以适应新特征</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h4>上下文整合</h4>
+                        <p>利用注意力机制整合上下文信息和视觉特征</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h4>质量优化</h4>
+                        <p>通过指导蒸馏技术优化生成质量和效率</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Future Developments -->
+        <section id="future" class="section">
+            <div class="container">
+                <h2>未来发展方向</h2>
+                <p>AI图像生成技术正在快速发展，Kontext LoRA作为这一领域的前沿技术，我们持续投入研发资源，不断推进技术边界，为用户带来更加先进和实用的解决方案。</p>
+
+                <h3>多模态融合技术</h3>
+                <p>我们正在开发下一代多模态融合技术，将文本、图像、音频和视频等多种模态信息整合到统一的训练框架中。这将使得Kontext LoRA能够理解更丰富的上下文信息，生成更加精准和个性化的图像内容。未来的版本将支持语音描述、情感表达、动作序列等多种输入方式。</p>
+
+                <h3>实时交互式生成</h3>
+                <p>我们计划推出实时交互式图像生成功能，用户可以通过简单的手势、语音指令或文本描述实时调整生成的图像。这种交互方式将使创作过程更加直观和高效，特别适合设计师、艺术家和内容创作者的工作流程。</p>
+
+                <h3>边缘计算优化</h3>
+                <p>为了进一步降低硬件要求和提高可访问性，我们正在开发针对边缘计算设备的优化版本。通过模型压缩、量化和知识蒸馏等技术，未来的Kontext LoRA将能够在智能手机、平板电脑等移动设备上运行，真正实现随时随地的AI图像生成。</p>
+
+                <h3>垂直领域定制</h3>
+                <p>我们计划针对不同垂直领域推出定制化解决方案，包括医疗影像、建筑设计、时尚设计、教育内容等。每个领域的定制版本将包含专门的预训练模型、行业特定的功能模块和优化的工作流程。</p>
+
+                <h3>开放生态系统</h3>
+                <p>我们正在构建开放的开发者生态系统，提供完整的API接口、SDK工具包和技术文档。第三方开发者将能够基于Kontext LoRA技术构建自己的应用和服务，形成丰富的应用生态。</p>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>🚀 2025年Q1</h4>
+                        <p>推出多模态融合版本，支持文本+图像+音频输入</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📱 2025年Q2</h4>
+                        <p>发布移动端优化版本，支持iOS和Android平台</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🏥 2025年Q3</h4>
+                        <p>推出医疗和建筑等垂直领域定制解决方案</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌐 2025年Q4</h4>
+                        <p>开放API生态系统，支持第三方集成开发</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Get Started -->
+        <section id="get-started" class="section">
+            <div class="container">
+                <h2>立即开始使用</h2>
+                <p>开始您的Kontext LoRA之旅非常简单。我们提供多种使用方式和详细的指导资料，无论您是个人用户还是企业客户，都能找到适合的解决方案。</p>
+
+                <h3>在线体验版本</h3>
+                <p>最快的上手方式是使用我们的在线体验版本。无需安装任何软件，直接在浏览器中体验Kontext LoRA的强大功能。在线版本提供了完整的训练和生成功能，非常适合初次体验和轻度使用需求。</p>
+
+                <h3>本地部署安装</h3>
+                <p>对于有更高性能要求或数据隐私需求的用户，我们提供完整的本地部署方案。包含一键安装脚本、详细的配置指南和技术支持。本地部署版本提供更快的处理速度和完全的数据控制权。</p>
+
+                <h3>企业级解决方案</h3>
+                <p>为企业客户提供定制化的解决方案，包括私有云部署、技术支持、定制开发和培训服务。我们的企业服务团队将根据您的具体需求提供最适合的技术方案和商务支持。</p>
+
+                <h3>学习资源与社区</h3>
+                <p>我们提供丰富的学习资源，包括视频教程、技术文档、最佳实践指南和案例研究。加入我们的用户社区，与其他用户交流经验，获取最新的技术动态和使用技巧。</p>
+
+                <div class="process-steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h4>选择使用方式</h4>
+                        <p>根据需求选择在线体验、本地部署或企业解决方案</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h4>完成环境配置</h4>
+                        <p>按照指导完成必要的环境配置和软件安装</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h4>上传训练素材</h4>
+                        <p>准备并上传高质量的参考图像开始训练</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h4>开始创作之旅</h4>
+                        <p>使用生成的LoRA模型创建精彩的AI图像作品</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 3rem 0;">
+                    <a href="#game" class="cta-button">立即体验在线版</a>
+                    <a href="tutorial.html" class="cta-button">查看教程文档</a>
+                    <a href="contact.html" class="cta-button">联系企业服务</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系方式</a>
+                <a href="privacy-policy.html">隐私政策</a>
+                <a href="terms-of-service.html">服务条款</a>
+                <a href="disclaimer.html">免责声明</a>
+                <a href="sitemap.html">网站地图</a>
+            </div>
+            <p>&copy; 2025 Kontext LoRA Training Platform. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

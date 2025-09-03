@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 | Kontext LoRA Training | kontextlora.life</title>
+    <meta name="description" content="查看Kontext LoRA常见问题解答，包括技术问题、使用指南、价格说明等，快速解决您的疑问。">
+    <meta name="keywords" content="Kontext LoRA FAQ, 常见问题, 技术支持, 使用帮助">
+    <link rel="canonical" href="https://kontextlora.life/faq.html">
+    <script defer data-domain="kontextlora.life" src="https://click.pageview.click/js/script.js"></script>
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --secondary: #64748b;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --accent: #00d4ff;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        header {
+            background: var(--surface);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        main { padding: 4rem 0; }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: var(--accent);
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--background);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            display: none;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-category {
+            margin: 3rem 0;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Kontext LoRA</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>常见问题</h1>
+            
+            <div class="faq-category">
+                <h2 class="category-title">基础使用问题</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        什么是Kontext LoRA？
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Kontext LoRA是一种革命性的AI图像训练技术，能够仅用一张参考图像在5-15分钟内训练出高质量的LoRA模型。相比传统方法，它大幅降低了训练时间、数据需求和硬件要求。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        我需要什么样的硬件配置？
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        最低要求：NVIDIA GPU（8GB显存）、16GB系统内存、50GB存储空间。推荐配置：RTX 3060或更高、32GB内存、SSD存储。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        训练需要多长时间？
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        使用Kontext LoRA技术，训练时间通常为5-15分钟，相比传统方法的2-6小时大幅缩短。具体时间取决于图像复杂度和硬件配置。
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h2 class="category-title">技术问题</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        如何解决显存不足的问题？
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        您可以尝试：1) 减少批次大小到1；2) 降低图像分辨率；3) 启用梯度检查点；4) 使用混合精度训练；5) 关闭其他占用显存的程序。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        训练效果不理想怎么办？
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        建议检查：1) 参考图像质量是否足够高；2) 学习率是否合适；3) 训练步数是否充足；4) LoRA秩参数设置；5) 是否存在过拟合现象。
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h2 class="category-title">定价和服务</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        有免费试用吗？
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        是的，我们提供免费体验版，包含5次免费训练机会，支持基础功能。您可以无需付费即可体验我们的核心功能。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        如何联系技术支持？
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        您可以通过以下方式联系我们：邮箱support@kontextlora.life、在线客服、用户社区。专业版用户享有优先技术支持服务。
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--surface); padding: 2rem; border-radius: 15px; border: 1px solid var(--border); margin-top: 4rem; text-align: center;">
+                <h3 style="color: var(--accent); margin-bottom: 1rem;">没有找到您的问题？</h3>
+                <p style="margin-bottom: 2rem;">我们的技术支持团队随时为您提供帮助</p>
+                <a href="contact.html" style="display: inline-block; background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--background); padding: 1rem 2rem; text-decoration: none; border-radius: 50px; font-weight: bold;">联系我们</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = answer.classList.contains('active');
+                
+                // 关闭所有答案
+                document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+                document.querySelectorAll('.faq-question span').forEach(s => s.textContent = '+');
+                
+                // 如果当前不是active，则打开
+                if (!isActive) {
+                    answer.classList.add('active');
+                    question.querySelector('span').textContent = '-';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

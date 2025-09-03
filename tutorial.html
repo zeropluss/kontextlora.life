@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>使用教程 | Kontext LoRA Training | kontextlora.life</title>
+    <meta name="description" content="详细的Kontext LoRA使用教程，从入门到精通，学习AI图像训练的各种技巧和最佳实践。">
+    <meta name="keywords" content="Kontext LoRA教程, AI图像训练, LoRA使用指南, 机器学习教程">
+    <meta name="robots" content="index, follow">
+    
+    <link rel="canonical" href="https://kontextlora.life/tutorial.html">
+    <script defer data-domain="kontextlora.life" src="https://click.pageview.click/js/script.js"></script>
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --secondary: #64748b;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --accent: #00d4ff;
+            --border: #334155;
+            --hover: #0891b2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--surface);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            padding: 4rem 0;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 3rem 0 1rem;
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .tutorial-nav {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .tutorial-nav h3 {
+            margin-bottom: 1rem;
+            margin-top: 0;
+        }
+
+        .tutorial-nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tutorial-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .tutorial-nav a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.5rem;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .tutorial-nav a:hover {
+            background-color: var(--background);
+            color: var(--primary);
+        }
+
+        .tutorial-nav a.active {
+            background-color: var(--primary);
+            color: var(--background);
+        }
+
+        .tutorial-content {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .step-card {
+            background: var(--background);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .code-block {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            color: var(--accent);
+        }
+
+        .tip-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tip-box h4 {
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .warning-box h4 {
+            color: #ef4444;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            margin: 2rem 0;
+            background: var(--background);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--surface), var(--background));
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--background);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transition: width 0.3s;
+        }
+
+        footer {
+            background: var(--surface);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .tutorial-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .tutorial-nav {
+                position: static;
+            }
+            
+            .tutorial-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="contact.html">联系</a></li>
+                <li><a href="tutorial.html">教程</a></li>
+                <li><a href="privacy-policy.html">隐私</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Kontext LoRA 使用教程</h1>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 3rem;">从零开始，掌握AI图像训练的核心技能</p>
+
+            <div class="tutorial-grid">
+                <aside class="tutorial-nav">
+                    <h3>教程导航</h3>
+                    <ul>
+                        <li><a href="#getting-started" class="active">快速开始</a></li>
+                        <li><a href="#basic-concepts">基础概念</a></li>
+                        <li><a href="#environment-setup">环境配置</a></li>
+                        <li><a href="#first-training">第一次训练</a></li>
+                        <li><a href="#advanced-techniques">高级技巧</a></li>
+                        <li><a href="#troubleshooting">故障排除</a></li>
+                        <li><a href="#best-practices">最佳实践</a></li>
+                        <li><a href="#api-usage">API使用</a></li>
+                    </ul>
+                </aside>
+
+                <main class="tutorial-content">
+                    <section id="getting-started">
+                        <h2>快速开始</h2>
+                        
+                        <p>欢迎使用Kontext LoRA！本教程将引导您完成从安装到第一次成功训练的全过程。无论您是AI新手还是有经验的开发者，都能从中获得价值。</p>
+
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3>了解您的需求</h3>
+                            <p>在开始之前，请明确您的使用目标：</p>
+                            <ul>
+                                <li><strong>个人创作：</strong>用于艺术创作、头像生成等</li>
+                                <li><strong>商业应用：</strong>产品设计、营销素材制作</li>
+                                <li><strong>学术研究：</strong>深入研究AI图像生成技术</li>
+                                <li><strong>开发集成：</strong>在产品中集成AI功能</li>
+                            </ul>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3>选择使用方式</h3>
+                            <p>根据您的需求选择合适的使用方式：</p>
+                            <ul>
+                                <li><strong>在线体验：</strong>无需安装，直接在浏览器中使用</li>
+                                <li><strong>本地部署：</strong>更高性能，完全控制数据</li>
+                                <li><strong>API调用：</strong>集成到现有系统中</li>
+                                <li><strong>企业版本：</strong>定制化解决方案</li>
+                            </ul>
+                        </div>
+
+                        <div class="video-container">
+                            <div class="video-placeholder">
+                                🎥 快速开始视频教程 (即将上线)
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="basic-concepts">
+                        <h2>基础概念</h2>
+                        
+                        <p>在开始实际操作之前，了解这些核心概念将帮助您更好地使用Kontext LoRA：</p>
+
+                        <h3>什么是LoRA？</h3>
+                        <p>LoRA（Low-Rank Adaptation）是一种高效的模型微调技术。它通过低秩矩阵分解来适应大型预训练模型，而无需修改原始模型的权重。</p>
+
+                        <div class="tip-box">
+                            <h4>💡 技术原理</h4>
+                            <p>LoRA将权重更新分解为两个低秩矩阵的乘积：ΔW = BA，其中B和A是低秩矩阵。这样可以大幅减少需要训练的参数数量。</p>
+                        </div>
+
+                        <h3>Flux.1 架构</h3>
+                        <p>Flux.1是我们使用的核心模型架构，具有以下特点：</p>
+                        <ul>
+                            <li><strong>12B参数：</strong>强大的表示能力</li>
+                            <li><strong>整流流变换器：</strong>高效的生成机制</li>
+                            <li><strong>上下文学习：</strong>能从示例中快速学习</li>
+                            <li><strong>多模态输入：</strong>支持文本和图像输入</li>
+                        </ul>
+
+                        <h3>Kontext技术优势</h3>
+                        <p>相比传统方法，Kontext LoRA具有显著优势：</p>
+                        <ul>
+                            <li><strong>单图训练：</strong>仅需一张参考图片</li>
+                            <li><strong>快速训练：</strong>5-15分钟完成训练</li>
+                            <li><strong>低硬件需求：</strong>8GB显存即可运行</li>
+                            <li><strong>高质量输出：</strong>保持角色一致性</li>
+                        </ul>
+
+                        <div class="code-block">
+                            <pre>
+# 传统方法 vs Kontext LoRA
+传统DreamBooth:
+- 训练图片: 20-100张
+- 训练时间: 2-6小时
+- 显存需求: 16GB+
+- 模型大小: 2-5GB
+
+Kontext LoRA:
+- 训练图片: 1张
+- 训练时间: 5-15分钟
+- 显存需求: 8GB
+- 模型大小: 100-500MB
+                            </pre>
+                        </div>
+                    </section>
+
+                    <section id="environment-setup">
+                        <h2>环境配置</h2>
+                        
+                        <p>根据您选择的使用方式，按照以下步骤配置环境：</p>
+
+                        <h3>硬件要求检查</h3>
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h4>GPU要求</h4>
+                            <ul>
+                                <li>推荐：NVIDIA RTX 3060或更高</li>
+                                <li>最低：8GB显存</li>
+                                <li>最佳：RTX 4070/4080/4090</li>
+                            </ul>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4>系统要求</h4>
+                            <ul>
+                                <li>内存：16GB RAM（推荐32GB）</li>
+                                <li>存储：50GB可用空间</li>
+                                <li>系统：Windows 10+, Ubuntu 18.04+, macOS 10.15+</li>
+                            </ul>
+                        </div>
+
+                        <h3>软件安装</h3>
+                        <div class="code-block">
+                            <pre>
+# 1. 安装Python环境
+python --version  # 确保Python 3.8-3.11
+
+# 2. 安装CUDA工具包
+nvidia-smi  # 检查CUDA版本
+
+# 3. 安装依赖包
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+pip install transformers diffusers accelerate
+
+# 4. 验证安装
+python -c "import torch; print(torch.cuda.is_available())"
+                            </pre>
+                        </div>
+
+                        <div class="warning-box">
+                            <h4>⚠️ 常见问题</h4>
+                            <p>如果遇到CUDA版本不匹配的问题，请确保CUDA工具包版本与PyTorch版本兼容。可以通过nvidia-smi命令查看CUDA版本。</p>
+                        </div>
+                    </section>
+
+                    <section id="first-training">
+                        <h2>第一次训练</h2>
+                        
+                        <p>让我们完成您的第一次LoRA训练。这个过程将帮助您熟悉整个工作流程。</p>
+
+                        <h3>准备训练数据</h3>
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h4>选择参考图像</h4>
+                            <p>选择一张高质量的参考图像：</p>
+                            <ul>
+                                <li>分辨率：至少512x512像素</li>
+                                <li>质量：清晰、无模糊</li>
+                                <li>构图：主体明确、背景干净</li>
+                                <li>格式：JPG、PNG均可</li>
+                            </ul>
+                        </div>
+
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4>图像预处理</h4>
+                            <p>虽然系统会自动预处理，但手动优化可以获得更好效果：</p>
+                            <ul>
+                                <li>裁剪到合适的宽高比</li>
+                                <li>调整亮度和对比度</li>
+                                <li>移除不必要的背景元素</li>
+                                <li>确保主体占据画面主要部分</li>
+                            </ul>
+                        </div>
+
+                        <h3>启动训练流程</h3>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h4>配置训练参数</h4>
+                            <p>在训练界面中设置以下参数：</p>
+                            <ul>
+                                <li><strong>学习率：</strong>推荐1e-4（初学者使用默认值）</li>
+                                <li><strong>训练步数：</strong>500-1000步</li>
+                                <li><strong>批次大小：</strong>1-2（根据显存调整）</li>
+                                <li><strong>LoRA秩：</strong>16-32</li>
+                            </ul>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <p><em>训练进度将在此显示（实际使用时）</em></p>
+
+                        <div class="tip-box">
+                            <h4>💡 训练监控</h4>
+                            <p>训练过程中注意观察：</p>
+                            <ul>
+                                <li>损失函数曲线应该平稳下降</li>
+                                <li>生成样本质量逐渐提升</li>
+                                <li>无过拟合迹象（验证损失上升）</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="advanced-techniques">
+                        <h2>高级技巧</h2>
+                        
+                        <p>掌握这些高级技巧，将大幅提升您的训练效果和工作效率。</p>
+
+                        <h3>参数调优策略</h3>
+                        <p>不同应用场景需要不同的参数配置：</p>
+                        
+                        <h4>人像训练优化</h4>
+                        <ul>
+                            <li>学习率：5e-5（更保守）</li>
+                            <li>LoRA秩：32-64</li>
+                            <li>重点关注面部特征区域</li>
+                            <li>使用多尺度训练</li>
+                        </ul>
+
+                        <h4>艺术风格训练</h4>
+                        <ul>
+                            <li>学习率：1e-4（标准设置）</li>
+                            <li>LoRA秩：16-32</li>
+                            <li>增加颜色和纹理权重</li>
+                            <li>使用风格损失函数</li>
+                        </ul>
+
+                        <h3>数据增强技术</h3>
+                        <div class="code-block">
+                            <pre>
+# 高级数据增强配置
+augmentation_config = {
+    'rotation': {'range': [-15, 15]},
+    'scale': {'range': [0.9, 1.1]},
+    'color_jitter': {
+        'brightness': 0.1,
+        'contrast': 0.1,
+        'saturation': 0.1
+    },
+    'noise': {'std': 0.01}
+}
+                            </pre>
+                        </div>
+
+                        <h3>批量训练管理</h3>
+                        <p>对于多个模型的批量训练：</p>
+                        <ul>
+                            <li>使用队列管理系统</li>
+                            <li>自动化参数调整</li>
+                            <li>实时性能监控</li>
+                            <li>资源使用优化</li>
+                        </ul>
+                    </section>
+
+                    <section id="troubleshooting">
+                        <h2>故障排除</h2>
+                        
+                        <p>遇到问题？这里提供常见问题的解决方案。</p>
+
+                        <h3>训练相关问题</h3>
+                        
+                        <div class="warning-box">
+                            <h4>⚠️ 显存不足</h4>
+                            <p><strong>症状：</strong>CUDA out of memory错误</p>
+                            <p><strong>解决方案：</strong></p>
+                            <ul>
+                                <li>减少批次大小到1</li>
+                                <li>降低图像分辨率</li>
+                                <li>启用梯度检查点</li>
+                                <li>使用混合精度训练</li>
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <h4>⚠️ 训练不收敛</h4>
+                            <p><strong>症状：</strong>损失函数不下降或震荡</p>
+                            <p><strong>解决方案：</strong></p>
+                            <ul>
+                                <li>降低学习率</li>
+                                <li>检查数据质量</li>
+                                <li>调整LoRA秩</li>
+                                <li>增加正则化</li>
+                            </ul>
+                        </div>
+
+                        <h3>环境配置问题</h3>
+                        
+                        <div class="code-block">
+                            <pre>
+# 诊断脚本
+python -c "
+import torch
+print(f'PyTorch版本: {torch.__version__}')
+print(f'CUDA可用: {torch.cuda.is_available()}')
+if torch.cuda.is_available():
+    print(f'CUDA版本: {torch.version.cuda}')
+    print(f'GPU数量: {torch.cuda.device_count()}')
+    print(f'当前GPU: {torch.cuda.get_device_name()}')
+"
+                            </pre>
+                        </div>
+
+                        <h3>性能优化</h3>
+                        <p>如果训练速度较慢：</p>
+                        <ul>
+                            <li>检查数据加载瓶颈</li>
+                            <li>优化预处理管道</li>
+                            <li>使用多GPU训练</li>
+                            <li>启用编译优化</li>
+                        </ul>
+                    </section>
+
+                    <section id="best-practices">
+                        <h2>最佳实践</h2>
+                        
+                        <p>遵循这些最佳实践，获得最佳的训练效果和使用体验。</p>
+
+                        <h3>数据准备最佳实践</h3>
+                        <ul>
+                            <li><strong>图像质量：</strong>使用高分辨率、无压缩的原图</li>
+                            <li><strong>多样性：</strong>包含不同角度、光照的变体</li>
+                            <li><strong>一致性：</strong>保持风格和主题的一致性</li>
+                            <li><strong>标注：</strong>准确详细的文本描述</li>
+                        </ul>
+
+                        <h3>训练策略优化</h3>
+                        <ul>
+                            <li><strong>渐进训练：</strong>从低分辨率到高分辨率</li>
+                            <li><strong>学习率调度：</strong>使用余弦退火或阶梯衰减</li>
+                            <li><strong>早停机制：</strong>防止过拟合</li>
+                            <li><strong>检查点保存：</strong>定期保存中间结果</li>
+                        </ul>
+
+                        <h3>质量评估方法</h3>
+                        <div class="tip-box">
+                            <h4>💡 评估指标</h4>
+                            <ul>
+                                <li><strong>FID得分：</strong>生成图像与真实图像的分布差异</li>
+                                <li><strong>CLIP得分：</strong>文本与图像的语义匹配度</li>
+                                <li><strong>人工评估：</strong>主观质量和偏好评分</li>
+                                <li><strong>一致性检查：</strong>多次生成的稳定性</li>
+                            </ul>
+                        </div>
+
+                        <h3>生产环境部署</h3>
+                        <ul>
+                            <li><strong>模型版本管理：</strong>使用Git LFS或专用工具</li>
+                            <li><strong>API设计：</strong>考虑并发和负载均衡</li>
+                            <li><strong>监控告警：</strong>实时性能和错误监控</li>
+                            <li><strong>安全措施：</strong>内容过滤和访问控制</li>
+                        </ul>
+                    </section>
+
+                    <section id="api-usage">
+                        <h2>API使用指南</h2>
+                        
+                        <p>通过API集成Kontext LoRA到您的应用中，实现自动化和批量处理。</p>
+
+                        <h3>认证设置</h3>
+                        <div class="code-block">
+                            <pre>
+import requests
+
+# API配置
+API_BASE_URL = "https://api.kontextlora.life"
+API_KEY = "your_api_key_here"
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json"
+}
+                            </pre>
+                        </div>
+
+                        <h3>训练API示例</h3>
+                        <div class="code-block">
+                            <pre>
+# 启动训练任务
+def start_training(image_path, config):
+    url = f"{API_BASE_URL}/v1/training/start"
+    
+    # 上传图像
+    with open(image_path, 'rb') as f:
+        files = {'image': f}
+        data = {'config': json.dumps(config)}
+        
+        response = requests.post(
+            url, 
+            files=files, 
+            data=data, 
+            headers=headers
+        )
+    
+    return response.json()
+
+# 配置参数
+training_config = {
+    "learning_rate": 1e-4,
+    "max_steps": 1000,
+    "lora_rank": 32,
+    "output_format": "safetensors"
+}
+
+result = start_training("./reference.jpg", training_config)
+print(f"训练任务ID: {result['job_id']}")
+                            </pre>
+                        </div>
+
+                        <h3>生成API示例</h3>
+                        <div class="code-block">
+                            <pre>
+# 图像生成
+def generate_image(prompt, lora_model_id):
+    url = f"{API_BASE_URL}/v1/generate"
+    
+    payload = {
+        "prompt": prompt,
+        "lora_model_id": lora_model_id,
+        "width": 1024,
+        "height": 1024,
+        "num_inference_steps": 50,
+        "guidance_scale": 7.5
+    }
+    
+    response = requests.post(url, json=payload, headers=headers)
+    return response.json()
+
+# 使用训练好的模型生成图像
+result = generate_image(
+    "a professional portrait in office setting",
+    lora_model_id="your_trained_model_id"
+)
+
+# 下载生成的图像
+image_url = result['image_url']
+image_data = requests.get(image_url).content
+with open('generated.jpg', 'wb') as f:
+    f.write(image_data)
+                            </pre>
+                        </div>
+
+                        <h3>错误处理和重试</h3>
+                        <div class="code-block">
+                            <pre>
+import time
+from typing import Optional
+
+def api_request_with_retry(url: str, payload: dict, max_retries: int = 3) -> Optional[dict]:
+    for attempt in range(max_retries):
+        try:
+            response = requests.post(url, json=payload, headers=headers, timeout=30)
+            
+            if response.status_code == 200:
+                return response.json()
+            elif response.status_code == 429:  # 限流
+                wait_time = 2 ** attempt
+                time.sleep(wait_time)
+                continue
+            else:
+                print(f"API错误: {response.status_code} - {response.text}")
+                return None
+                
+        except requests.exceptions.RequestException as e:
+            print(f"请求异常: {e}")
+            if attempt < max_retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+    
+    return None
+                            </pre>
+                        </div>
+                    </section>
+
+                    <div style="text-align: center; margin: 3rem 0;">
+                        <h3>需要更多帮助？</h3>
+                        <p>如果您在学习过程中遇到任何问题，欢迎联系我们的技术支持团队</p>
+                        <a href="contact.html" style="display: inline-block; background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--background); padding: 1rem 2rem; text-decoration: none; border-radius: 50px; font-weight: bold; margin: 1rem;">联系技术支持</a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系方式</a>
+                <a href="privacy-policy.html">隐私政策</a>
+                <a href="terms-of-service.html">服务条款</a>
+                <a href="disclaimer.html">免责声明</a>
+                <a href="sitemap.html">网站地图</a>
+            </div>
+            <p>&copy; 2025 Kontext LoRA Training Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 导航高亮和滚动锚点
+        document.querySelectorAll('.tutorial-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 移除所有active类
+                document.querySelectorAll('.tutorial-nav a').forEach(l => l.classList.remove('active'));
+                
+                // 添加active类到当前链接
+                this.classList.add('active');
+                
+                // 滚动到对应部分
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 模拟进度条
+        function updateProgress() {
+            const progressBar = document.querySelector('.progress-fill');
+            let width = 0;
+            const interval = setInterval(() => {
+                width += Math.random() * 10;
+                if (width >= 100) {
+                    width = 100;
+                    clearInterval(interval);
+                }
+                progressBar.style.width = width + '%';
+            }, 500);
+        }
+    </script>
+</body>
+</html>

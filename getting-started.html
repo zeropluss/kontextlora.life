@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速入门指南 | Kontext LoRA Training | kontextlora.life</title>
+    <meta name="description" content="Kontext LoRA新手入门指南，10分钟学会AI图像训练的基础操作，从零开始掌握LoRA技术。">
+    <meta name="keywords" content="Kontext LoRA入门, AI图像训练教程, 新手指南, LoRA快速开始">
+    <link rel="canonical" href="https://kontextlora.life/getting-started.html">
+    <script defer data-domain="kontextlora.life" src="https://click.pageview.click/js/script.js"></script>
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --secondary: #64748b;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --accent: #00d4ff;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        
+        header {
+            background: var(--surface);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        main { padding: 4rem 0; }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+        ul { margin-bottom: 1.5rem; padding-left: 2rem; }
+        li { margin-bottom: 0.5rem; }
+
+        .step-card {
+            background: var(--background);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Kontext LoRA</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>快速入门指南</h1>
+            
+            <div class="content">
+                <p>欢迎使用Kontext LoRA！这个10分钟快速入门指南将帮助您完成第一次AI图像训练。</p>
+
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>准备您的第一张训练图片</h3>
+                    <p>选择一张清晰的人物或物体照片，确保：</p>
+                    <ul>
+                        <li>图片分辨率至少512x512像素</li>
+                        <li>主体清晰，背景相对简单</li>
+                        <li>光线充足，无明显阴影</li>
+                        <li>文件格式为JPG或PNG</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>检查系统要求</h3>
+                    <p>确保您的电脑满足以下最低要求：</p>
+                    <ul>
+                        <li>NVIDIA显卡，8GB显存以上</li>
+                        <li>16GB系统内存</li>
+                        <li>50GB可用存储空间</li>
+                        <li>稳定的网络连接</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>开始您的第一次训练</h3>
+                    <p>按照以下步骤开始训练：</p>
+                    <ul>
+                        <li>访问我们的在线训练平台</li>
+                        <li>上传您准备的图片</li>
+                        <li>选择"快速训练"模式</li>
+                        <li>点击"开始训练"按钮</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>等待训练完成</h3>
+                    <p>训练过程通常需要5-15分钟，您可以：</p>
+                    <ul>
+                        <li>实时观察训练进度</li>
+                        <li>查看中间生成的样本</li>
+                        <li>学习更多高级功能</li>
+                        <li>准备更多训练素材</li>
+                    </ul>
+                </div>
+
+                <h2>恭喜！您已经完成了第一次AI图像训练</h2>
+                <p>训练完成后，您将获得一个定制的LoRA模型，可以用于生成具有相同风格或特征的新图像。</p>
+
+                <p style="text-align: center; margin-top: 3rem;">
+                    <a href="tutorial.html" style="display: inline-block; background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--background); padding: 1rem 2rem; text-decoration: none; border-radius: 50px; font-weight: bold;">查看详细教程</a>
+                </p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

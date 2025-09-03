@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>关于我们 | Kontext LoRA Training | kontextlora.life</title>
+    <meta name="description" content="了解Kontext LoRA团队的使命愿景，我们致力于让AI图像生成技术更加普及和易用，为创作者提供最先进的LoRA训练解决方案。">
+    <meta name="keywords" content="Kontext LoRA团队, AI公司, 机器学习, 图像生成技术, 创新团队">
+    <meta name="robots" content="index, follow">
+    
+    <link rel="canonical" href="https://kontextlora.life/about.html">
+    <script defer data-domain="kontextlora.life" src="https://click.pageview.click/js/script.js"></script>
+    
+    <style>
+        :root {
+            --primary: #06b6d4;
+            --secondary: #64748b;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --accent: #00d4ff;
+            --border: #334155;
+            --hover: #0891b2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--surface);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            padding: 4rem 0;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin: 3rem 0 1.5rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 2rem 0;
+            background: var(--surface);
+            border-radius: 15px;
+            margin-bottom: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .team-member {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--background);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .value-item {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: var(--surface);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Kontext LoRA</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="contact.html">联系</a></li>
+                <li><a href="tutorial.html">教程</a></li>
+                <li><a href="privacy-policy.html">隐私</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="hero-section">
+                <h1>关于 Kontext LoRA</h1>
+                <p>我们致力于让AI图像生成技术更加普及和易用，为全球创作者提供最先进的LoRA训练解决方案。</p>
+            </div>
+
+            <section>
+                <h2>我们的使命</h2>
+                <p>Kontext LoRA的使命是民主化AI图像生成技术，让每个人都能轻松创建高质量的AI图像。我们相信技术应该服务于创造力，而不是成为创造力的障碍。通过不断创新和优化，我们致力于打破技术门槛，让艺术家、设计师、开发者和普通用户都能享受到AI技术带来的创作乐趣。</p>
+
+                <p>我们的团队由来自机器学习、计算机视觉和软件工程领域的专家组成，拥有丰富的AI研发经验和深厚的技术积累。我们深知用户在使用AI工具时面临的挑战，因此专注于开发更加高效、易用和可靠的解决方案。</p>
+            </section>
+
+            <section>
+                <h2>核心团队</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">AI</div>
+                        <h3>Dr. Chen Wei</h3>
+                        <p><strong>首席技术官</strong></p>
+                        <p>计算机视觉博士，在深度学习和图像生成领域拥有10年研发经验。曾在顶级AI公司担任技术负责人，发表多篇高影响因子论文。</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">ML</div>
+                        <h3>Sarah Johnson</h3>
+                        <p><strong>机器学习总监</strong></p>
+                        <p>斯坦福大学机器学习硕士，专注于生成式AI和模型优化。在大规模AI系统设计和部署方面有着丰富经验。</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">UX</div>
+                        <h3>李美华</h3>
+                        <p><strong>产品设计总监</strong></p>
+                        <p>用户体验设计专家，致力于让复杂的AI技术变得简单易用。拥有多年B2B和B2C产品设计经验。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>我们的愿景</h2>
+                <p>我们的愿景是成为全球领先的AI图像生成技术提供商，推动AI技术在创意产业的广泛应用。我们希望通过Kontext LoRA技术，让更多的创作者能够实现他们的创意想法，无论是游戏开发、动画制作、广告设计还是艺术创作。</p>
+
+                <p>在未来，我们计划扩展到更多的AI应用领域，包括视频生成、3D建模、音频合成等，构建一个完整的AI创作生态系统。我们相信，通过持续的技术创新和用户体验优化，Kontext LoRA将成为创作者们不可或缺的工具。</p>
+            </section>
+
+            <section>
+                <h2>核心价值观</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon">🚀</div>
+                        <h3>创新驱动</h3>
+                        <p>不断推进技术边界，追求卓越的用户体验和产品质量</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">🤝</div>
+                        <h3>用户至上</h3>
+                        <p>深度理解用户需求，提供真正有价值的解决方案</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">🌍</div>
+                        <h3>开放包容</h3>
+                        <p>构建开放的技术生态，促进AI技术的普及和发展</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">⚡</div>
+                        <h3>高效执行</h3>
+                        <p>快速响应市场需求，持续迭代和优化产品功能</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>技术优势</h2>
+                <p>我们的技术团队在AI图像生成领域积累了深厚的专业知识和实践经验。Kontext LoRA技术基于最新的深度学习研究成果，结合了低秩适应、扩散模型和上下文学习等前沿技术。</p>
+
+                <h3>核心技术创新</h3>
+                <p>我们在传统LoRA技术基础上进行了多项创新，包括单图训练算法、上下文感知机制、硬件优化策略等。这些创新使得我们的系统在训练效率、图像质量和硬件要求方面都实现了显著突破。</p>
+
+                <h3>持续研发投入</h3>
+                <p>我们将收入的40%投入到研发活动中，与多所知名大学和研究机构保持合作关系，确保技术始终保持行业领先水平。我们的研究团队定期在顶级学术会议上发表论文，与全球AI研究社区分享我们的技术成果。</p>
+            </section>
+
+            <section>
+                <h2>发展历程</h2>
+                <p>Kontext LoRA项目始于2024年，当时我们的团队在研究如何降低AI图像生成的使用门槛。经过一年多的深入研发，我们成功开发出了革命性的单图训练技术，大幅提升了训练效率并降低了硬件要求。</p>
+
+                <p>2025年初，我们发布了第一个公开版本，迅速获得了全球用户的认可和好评。目前，我们的技术已经服务于数万名创作者，涵盖游戏开发、动画制作、广告设计等多个行业。</p>
+            </section>
+
+            <section>
+                <h2>联系我们</h2>
+                <p>如果您对我们的技术或产品有任何疑问，或者希望了解更多关于商业合作的信息，欢迎随时与我们联系。我们的团队将竭诚为您提供专业的技术支持和服务。</p>
+                
+                <p>邮箱：info@kontextlora.life</p>
+                <p>技术支持：support@kontextlora.life</p>
+                <p>商务合作：business@kontextlora.life</p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系方式</a>
+                <a href="privacy-policy.html">隐私政策</a>
+                <a href="terms-of-service.html">服务条款</a>
+                <a href="disclaimer.html">免责声明</a>
+                <a href="sitemap.html">网站地图</a>
+            </div>
+            <p>&copy; 2025 Kontext LoRA Training Platform. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
